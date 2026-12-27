@@ -1,5 +1,5 @@
 import { products } from "./data/products";
-import { ProductCard } from "./components/ProductCard";
+import { ProductGrid } from "./components/ProductGrid";
 
 function App() {
   return (
@@ -7,14 +7,9 @@ function App() {
       <h1 className="text-3xl font-bold">SummitGear Market</h1>
       
       <div className="mt-6">
-        <ul>
-          <li>
-              <ProductCard
-                product={products[0]}
-              />
-              
-          </li>
-        </ul>
+        <ProductGrid
+          products={products}
+        />
       </div>
     </main>
   );
