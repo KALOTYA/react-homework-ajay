@@ -2,6 +2,7 @@ import { products } from "./data/products";
 import { Navbar } from "./components/NavBar.tsx";
 import { Footer } from "./components/Footer.tsx";
 import { ProductSection } from "./components/ProductSection";
+import { StatsBar } from "./components/StatsBar.tsx";
 
 function App() {
   const deals = products.filter(product => product.price < 20);
@@ -12,6 +13,11 @@ function App() {
   return (
     <main className="min-h-screen bg-gray-50 p-8">
       <Navbar/>
+      <div>
+        <StatsBar
+        products={products}
+        />
+      </div>
       <div className="mt-6">
         <ProductSection
         title="Deals under $20"
