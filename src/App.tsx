@@ -1,15 +1,28 @@
 import { products } from "./data/products";
-import { ProductGrid } from "./components/ProductGrid.tsx";
 import { Navbar } from "./components/NavBar.tsx";
 import { Footer } from "./components/Footer.tsx";
+import { ProductSection } from "./components/ProductSection";
 
 function App() {
+  const deals = products.filter(product => product.price < 20);
+  const topRated = products.filter(product => product.rating >= 4.5 && product.stock > 0)
+  const furniture = products.filter(product => product.category === "furniture")
+  
   return (
     <main className="min-h-screen bg-gray-50 p-8">
       <Navbar/>
       <div className="mt-6">
-        <ProductGrid
-          products={products}
+        <ProductSection
+        title="Deals under $20"
+        products={deals}
+        />
+        <ProductSection
+        title="Top Rated"
+        products={topRated}
+        />
+        <ProductSection
+        title="Furniture"
+        products={furniture}
         />
       </div>
       <Footer
