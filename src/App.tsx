@@ -7,6 +7,7 @@ function App() {
   const deals = products.filter(product => product.price < 20);
   const topRated = products.filter(product => product.rating >= 4.5 && product.stock > 0)
   const furniture = products.filter(product => product.category === "furniture")
+  const luxury = products.filter(product => product.price > 5000)
   
   return (
     <main className="min-h-screen bg-gray-50 p-8">
@@ -23,6 +24,10 @@ function App() {
         <ProductSection
         title="Furniture"
         products={furniture}
+        />
+        <ProductSection
+        title="Luxury (over $5000)"
+        products={luxury}
         />
       </div>
       <Footer
